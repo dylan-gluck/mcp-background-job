@@ -7,6 +7,10 @@
 
 An MCP (Model Context Protocol) server that enables coding agents to execute long-running shell commands asynchronously with full process management capabilities.
 
+<a href="https://glama.ai/mcp/servers/@dylan-gluck/mcp-background-job">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@dylan-gluck/mcp-background-job/badge" alt="Background Job Server MCP server" />
+</a>
+
 ## Overview
 
 The MCP Background Job Server provides a robust solution for running shell commands in the background, allowing agents to start processes, monitor their status, interact with them, and manage their lifecycle. This is particularly useful for development workflows involving build processes, test suites, servers, or any long-running operations.
