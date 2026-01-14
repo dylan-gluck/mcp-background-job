@@ -430,6 +430,43 @@ class JobManager:
 
         return stats
 
+
+    async def kill_all_jobs(self) -> List[JobSummary]:
+        """
+        Kill all running jobs
+
+        Returns:
+            List of JobSummary objects for killed jobs
+        """
+
+        # Create summaries
+        summaries = []
+
+        # Iterate safely over copy of keys
+        for job_id in list(self._jobs.keys()):
+            job = self._jobs[job_id]
+
+            # Skip jobs that are already known to be terminated
+            if job.status != JobStatus.RUNNING:
+                continue
+
+            result = await self.kill_job(job_id)
+
+            if result == "killed":
+                summaries.append(
+                    JobSummary(
+                        job_id=job.job_id,
+                        status=job.status,
+                        command=job.command,
+                        started=job.started,
+                    )
+                )
+
+        # Sort by start time (newest first)
+        summaries.sort(key=lambda x: x.started, reverse=True)
+        return summaries
+
+
     async def shutdown(self) -> None:
         """Gracefully shutdown the job manager.
 

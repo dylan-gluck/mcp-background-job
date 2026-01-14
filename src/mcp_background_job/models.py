@@ -118,3 +118,9 @@ class ListOutput(BaseModel):
     """Output from list tool."""
 
     jobs: List[JobSummary] = Field(..., description="List of all background jobs")
+
+
+class KillAllJobsOutput(BaseModel):
+    """Output from killall tool."""
+
+    killed_jobs: List[JobSummary] = Field(..., description="List of all killed jobs")
