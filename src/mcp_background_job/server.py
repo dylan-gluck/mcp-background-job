@@ -8,7 +8,7 @@ from fastmcp.exceptions import ToolError
 from pydantic import Field
 
 from .config import load_config
-from .models import ExecuteOutput, KillOutput, ListOutput, ProcessOutput, StatusOutput
+from .models import ExecuteOutput, KillAllJobsOutput, KillOutput, ListOutput, ProcessOutput, StatusOutput
 from .service import JobManager
 
 logger = logging.getLogger(__name__)
@@ -197,6 +197,22 @@ async def kill_job(
     except Exception as e:
         logger.error(f"Error killing job {job_id}: {e}")
         raise ToolError(f"Failed to kill job: {str(e)}")
+
+
+@mcp.tool()
+async def kill_all_jobs() -> KillAllJobsOutput:
+    """Kill all running background jobs.
+
+    Returns a list of all killed background jobs, including their job ID, status,
+    command, and start time. Jobs are sorted by start time (newest first).
+    """
+    try:
+        job_manager = get_job_manager()
+        killed_jobs = await job_manager.kill_all_jobs()
+        return KillAllJobsOutput(killed_jobs=killed_jobs)
+    except Exception as e:
+        logger.error(f"Error killing all jobs: {e}")
+        raise ToolError(f"Failed to kill all jobs: {str(e)}")
 
 
 async def cleanup_on_shutdown():

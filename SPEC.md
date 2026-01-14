@@ -86,6 +86,9 @@ class KillInput(BaseModel):
 class KillOutput(BaseModel):
     status: str  # "killed", "already_terminated", "not_found"
 
+class KillAllJobsOutput(BaseModel):
+    killed_jobs: List[JobSummary]
+
 class OutputInput(BaseModel):
     job_id: str
 
@@ -116,6 +119,9 @@ class JobManager:
         
     async def kill_job(self, job_id: str) -> str:
         """Kill running job"""
+
+    async def kill_all_jobs(self) -> List[JobSummary]:
+        """Kill all running jobs"""
         
     async def get_job_output(self, job_id: str) -> ProcessOutput:
         """Get full stdout/stderr output"""
@@ -267,6 +273,20 @@ async def interact(
     input: str = Field(..., description="Input to send to the job's stdin")
 ) -> ProcessOutput:
     """Send input to a job's stdin and return any immediate output."""
+```
+
+### 8. kill_all_jobs
+
+**Purpose**: Terminate all running jobs
+**Annotations**:
+- `readOnlyHint: false`
+- `destructiveHint: true`
+- `idempotentHint: false`
+
+```python
+@mcp.tool()
+async def kill_all_jobs() -> KillAllJobsOutput:
+    """Kill all running background jobs."""
 ```
 
 ## Error Handling
